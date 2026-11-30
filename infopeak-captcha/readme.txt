@@ -4,7 +4,7 @@ Tags: captcha, spam, privacy, gdpr, login protection
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -140,7 +140,7 @@ Conversational forms are not protected: they have no submit button the widget ca
 
 Yes, the forms of Formidable Forms Lite, with or without AJAX submit. When Formidable Forms is active, the widget appears in every form, in front of the submit button. It is on by default; to leave your Formidable forms as they are, untick Formidable Forms under Settings → InfoPeak Captcha and save. The token is checked in Formidable's own validation, before the entry is saved and before any email or other form action runs, and a visitor who corrects a mistake can send again without reloading the page. The captcha's message is shown with the form's other errors at the top of the form.
 
-InfoPeak works next to Formidable's own Captcha field (reCAPTCHA, hCaptcha or Turnstile). If a form has that field, both checks run; remove the field if you only want InfoPeak.
+InfoPeak works next to Formidable's own Captcha field (reCAPTCHA, hCaptcha or Turnstile). If a form has that field, both checks run; remove the field if you only want InfoPeak. If your version of Formidable offers InfoPeak Captcha as its own captcha type and you choose it, forms with a Captcha field are left to Formidable, so the captcha is never shown or checked twice; forms without a Captcha field are still protected by this plugin.
 
 = Does it work with Forminator? =
 
@@ -188,6 +188,10 @@ Yes - 10,000 verifications per month, free forever. Paid plans start at 100,000 
 6. The widget on the login form - verified automatically, no interaction needed.
 
 == Changelog ==
+
+= 1.8.1 =
+* Formidable Forms: ready for Formidable's own InfoPeak Captcha option. A form that uses it (InfoPeak Captcha chosen as Formidable's captcha type, and a Captcha field on the form) is left to Formidable, with no second widget and no second check. All other Formidable forms keep this plugin's protection.
+* A Formidable form where you placed the InfoPeak widget yourself no longer gets a second one.
 
 = 1.8.0 =
 * Fix: with WooCommerce active and "Lost password form" turned on, WooCommerce's own lost password form refused every request, so customers could not reset their password in the shop. It now has the widget and works.
@@ -259,6 +263,9 @@ Yes - 10,000 verifications per month, free forever. Paid plans start at 100,000 
 * Initial release: login, registration, lost-password and comment protection.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Prepares the Formidable Forms protection for Formidable's own InfoPeak Captcha option, so the two never check the same form twice.
 
 = 1.8.0 =
 Fixes WooCommerce's lost password form, which refused every request when "Lost password form" was on. Adds protection for the WooCommerce My Account forms and Mailchimp for WordPress sign-up forms. Clear your page cache after updating.
